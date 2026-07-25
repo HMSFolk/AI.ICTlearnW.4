@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ฟลุ๊ค ณัฐพล — Portfolio | ICT SPU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16121a;
+  --paper:#faf8fb;
+  --spu:#e91e7b;
+  --spu-deep:#a80f57;
+  --circuit:#2b2333;
+  --mint:#19c6a5;
+  --line:rgba(22,18,26,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Prompt',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7}
+.mono{font-family:'Space Grotesk',monospace}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,248,251,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1100px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.logo span{color:var(--spu)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{text-decoration:none;color:var(--ink);font-size:.9rem;font-weight:500;opacity:.75;transition:.2s}
+.nav-links a:hover{opacity:1;color:var(--spu)}
+
+/* ── HERO ── */
+header{position:relative;overflow:hidden;background:var(--circuit);color:#fff}
+header::before{content:"";position:absolute;inset:0;opacity:.16;
+  background-image:
+    linear-gradient(rgba(233,30,123,.5) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(233,30,123,.5) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 70% 40%,#000 30%,transparent 75%);}
+.hero{max-width:1100px;margin:0 auto;padding:90px 24px 80px;position:relative}
+.eyebrow{display:inline-block;font-family:'Space Grotesk',monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);border:1px solid rgba(25,198,165,.4);padding:6px 14px;border-radius:99px;margin-bottom:22px}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;line-height:1.15}
+h1 .pink{color:var(--spu)}
+.hero p.sub{margin-top:18px;max-width:560px;font-weight:300;font-size:1.05rem;color:rgba(255,255,255,.82)}
+.hero-tags{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+.tag{font-family:'Space Grotesk',monospace;font-size:.8rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:7px 14px;border-radius:8px}
+.cta{display:inline-block;margin-top:34px;background:var(--spu);color:#fff;text-decoration:none;font-weight:600;padding:13px 30px;border-radius:10px;transition:.2s;box-shadow:0 8px 24px rgba(233,30,123,.35)}
+.cta:hover{background:var(--spu-deep);transform:translateY(-2px)}
+
+/* ── SECTIONS ── */
+section{max-width:1100px;margin:0 auto;padding:70px 24px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
+.sec-head h2{font-size:1.7rem;font-weight:700}
+.sec-head .rule{flex:1;height:1px;background:var(--line)}
+.sec-head .idx{font-family:'Space Grotesk',monospace;color:var(--spu);font-weight:700}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:start}
+.about-grid p{margin-bottom:14px;font-weight:300}
+.fact-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 6px 20px rgba(22,18,26,.05)}
+.fact-card h3{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--spu);margin-bottom:16px}
+.fact{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.fact:last-child{border-bottom:none}
+.fact b{font-weight:600}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill{background:#fff;border:1px solid var(--line);border-left:4px solid var(--spu);border-radius:12px;padding:22px}
+.skill h3{font-size:1rem;margin-bottom:8px}
+.skill p{font-size:.88rem;font-weight:300;color:rgba(22,18,26,.7)}
+
+/* projects */
+.proj{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:26px 0;border-bottom:1px solid var(--line)}
+.proj:last-child{border-bottom:none}
+.proj .yr{font-family:'Space Grotesk',monospace;color:var(--spu);font-weight:700}
+.proj h3{font-size:1.1rem;margin-bottom:6px}
+.proj p{font-weight:300;font-size:.93rem;color:rgba(22,18,26,.72)}
+
+/* goal */
+.goal{background:var(--circuit);color:#fff;border-radius:20px;padding:46px 40px;position:relative;overflow:hidden}
+.goal::after{content:"</>";position:absolute;right:26px;bottom:6px;font-family:'Space Grotesk',monospace;font-size:6rem;font-weight:700;color:rgba(233,30,123,.14)}
+.goal h2{font-size:1.5rem;margin-bottom:14px}
+.goal p{font-weight:300;max-width:640px;color:rgba(255,255,255,.85)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;font-size:.85rem;color:rgba(22,18,26,.6)}
+footer b{color:var(--spu)}
+
+@media(max-width:760px){
+  .nav-links{display:none}
+  .about-grid{grid-template-columns:1fr}
+  .proj{grid-template-columns:1fr;gap:6px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="logo">FLUKE<span>.ICT</span></div>
+    <ul class="nav-links">
+      <li><a href="#about">เกี่ยวกับฉัน</a></li>
+      <li><a href="#skills">ทักษะ</a></li>
+      <li><a href="#projects">ผลงาน</a></li>
+      <li><a href="#goal">เป้าหมาย</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="hero">
+    <span class="eyebrow">Portfolio · ICT SPU</span>
+    <h1>ฟลุ๊ค ณัฐพล<br><span class="pink">นักศึกษาเทคโนโลยีสารสนเทศ</span></h1>
+    <p class="sub">คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม — เรียนรู้ ลงมือทำ และเติบโตไปกับโลกเทคโนโลยีที่ไม่เคยหยุดนิ่ง</p>
+    <div class="hero-tags">
+      <span class="tag">#DekSPU</span>
+      <span class="tag">Information Technology</span>
+      <span class="tag">AI Enthusiast</span>
+    </div>
+    <a class="cta" href="#about">รู้จักฉันมากขึ้น ↓</a>
+  </div>
+</header>
+
+<section id="about">
+  <div class="sec-head"><span class="idx">01</span><h2>เกี่ยวกับฉัน</h2><span class="rule"></span></div>
+  <div class="about-grid">
+    <div>
+      <p>สวัสดีครับ ผมฟลุ๊ค นักศึกษาคณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม เป็นคนสบายๆ เข้าถึงง่าย แต่จริงจังเมื่อได้ลงมือทำงาน ชอบเรียนรู้เทคโนโลยีใหม่ๆ โดยเฉพาะด้าน AI และการพัฒนาซอฟต์แวร์</p>
+      <p>ผมเชื่อว่าการเรียนไอทีไม่ได้จบแค่ในห้องเรียน แต่อยู่ที่การลงมือทำจริง ทดลองจริง และไม่กลัวที่จะผิดพลาด เพราะทุกบั๊กคือบทเรียน</p>
+      <p>เป้าหมายของผมคือใช้เทคโนโลยีสร้างสิ่งที่มีประโยชน์ต่อคนรอบตัว และเติบโตเป็นบุคลากรไอทีที่มีคุณภาพของประเทศ</p>
+    </div>
+    <div class="fact-card">
+      <h3>Quick Facts</h3>
+      <div class="fact"><span>ชื่อเล่น</span><b>ฟลุ๊ค</b></div>
+      <div class="fact"><span>คณะ</span><b>เทคโนโลยีสารสนเทศ</b></div>
+      <div class="fact"><span>มหาวิทยาลัย</span><b>ศรีปทุม (SPU)</b></div>
+      <div class="fact"><span>ความสนใจ</span><b>AI · Web · IT</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head"><span class="idx">02</span><h2>ทักษะ</h2><span class="rule"></span></div>
+  <div class="skill-grid">
+    <div class="skill"><h3>เครื่องมือ AI</h3><p>ใช้งาน AI สร้างสรรค์ผลงาน เช่น สร้างภาพ Virtual Influencer, ผลิตวิดีโอด้วย HeyGen และสร้างเว็บไซต์ด้วย AI</p></div>
+    <div class="skill"><h3>พื้นฐานไอที</h3><p>ความรู้พื้นฐานด้านคอมพิวเตอร์ เครือข่าย และการพัฒนาเว็บไซต์เบื้องต้น</p></div>
+    <div class="skill"><h3>เครื่องมือดิจิทัล</h3><p>Canva, Google Workspace และเครื่องมือออนไลน์สำหรับงานสร้างสรรค์และงานเอกสาร</p></div>
+    <div class="skill"><h3>การเรียนรู้ต่อเนื่อง</h3><p>เปิดรับสิ่งใหม่ ปรับตัวเร็ว และพร้อมเรียนรู้เทคโนโลยีที่เปลี่ยนแปลงตลอดเวลา</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-head"><span class="idx">03</span><h2>ผลงาน / กิจกรรม</h2><span class="rule"></span></div>
+  <div class="proj"><div class="yr">2026</div><div><h3>Virtual Influencer — ICT SPU</h3><p>สร้างภาพ Virtual Influencer ตัวแทนคณะด้วย AI และ Canva พร้อมทำ Face Swap ด้วยใบหน้าตัวเอง</p></div></div>
+  <div class="proj"><div class="yr">2026</div><div><h3>วิดีโอโปรโมทมหาวิทยาลัยศรีปทุม</h3><p>ผลิตคลิปสั้น 15 วินาทีด้วย HeyGen ให้ Virtual Influencer พูดแนะนำมหาวิทยาลัย</p></div></div>
+  <div class="proj"><div class="yr">2026</div><div><h3>เว็บไซต์ Portfolio ส่วนตัว</h3><p>สร้างเว็บไซต์แนะนำตัวเองด้วย AI — เว็บที่คุณกำลังดูอยู่ตอนนี้</p></div></div>
+</section>
+
+<section id="goal">
+  <div class="goal">
+    <h2>🎯 เป้าหมายของฉัน</h2>
+    <p>มุ่งมั่นพัฒนาทักษะด้านเทคโนโลยีสารสนเทศและ AI อย่างต่อเนื่อง เพื่อเติบโตเป็นนักไอทีที่สร้างสรรค์สิ่งที่มีคุณค่าต่อสังคม และเป็นตัวแทนที่ดีของชาว ICT SPU</p>
+  </div>
+</section>
+
+<footer>
+  Portfolio โดย <b>ฟลุ๊ค ณัฐพล</b> · คณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยศรีปทุม · สร้างด้วย AI ✦
+</footer>
+
+</body>
+</html>
